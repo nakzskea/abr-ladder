@@ -1,4 +1,3 @@
-# Usage : powershell -ExecutionPolicy Bypass -File run.ps1
 $ErrorActionPreference = "Stop"
 $src = "source\bbb_sunflower_1080p_30fps_normal.mp4"
 if (-not (Test-Path $src)) { throw "Source manquante : $src" }
@@ -9,7 +8,7 @@ ffprobe -v error -select_streams v:0 `
   -show_entries stream=codec_name,profile,width,height,r_frame_rate,pix_fmt,bit_rate `
   -show_entries format=duration,bit_rate -of default=nw=1 $src | Out-File -Encoding utf8 probe.txt
 
-# Reference clip: 20 s stream-copied, the original file stays untouched
+# Reference clip: 20 s stream-copied, the original file stays untouched (video treatment takes a few minutes instead of hours)
 ffmpeg -hide_banner -y -ss 60 -t 20 -i $src -an -c copy out\ref.mp4
 if ($LASTEXITCODE) { throw "ref clip failed" }
 
